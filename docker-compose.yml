@@ -1,0 +1,126 @@
+version: "3.9"
+
+# ══════════════════════════════════════════════════
+#  Szymon Kloskowski — AI Portfolio
+#  docker compose up --build
+#  All projects accessible on different ports
+# ══════════════════════════════════════════════════
+
+services:
+
+  # ── Static portfolio page ──────────────────────
+  portfolio:
+    build:
+      context: ../portfolio
+      dockerfile: Dockerfile.static
+    ports:
+      - "8000:80"
+    restart: unless-stopped
+
+  # ── 1. AI Job Assistant (static, nginx) ────────
+  ai-job-assistant:
+    build:
+      context: ../ai-job-assistant
+      dockerfile: Dockerfile.static
+    ports:
+      - "8001:80"
+    restart: unless-stopped
+
+  # ── 2. Clinical Trial Bot ──────────────────────
+  clinical-trial-bot:
+    build:
+      context: ../clinical-trial-bot
+      dockerfile: Dockerfile
+    ports:
+      - "8002:5000"
+    restart: unless-stopped
+
+  # ── 3. SQL Query Generator ─────────────────────
+  sql-query-gen:
+    build:
+      context: ../sql-query-gen
+      dockerfile: Dockerfile
+    ports:
+      - "8003:5000"
+    restart: unless-stopped
+
+  # ── 4. Email Assistant (static) ───────────────
+  email-assistant:
+    build:
+      context: ../email-assistant
+      dockerfile: Dockerfile.static
+    ports:
+      - "8004:80"
+    restart: unless-stopped
+
+  # ── 5. CSV AI Agent ────────────────────────────
+  csv-ai-agent:
+    build:
+      context: ../csv-ai-agent
+      dockerfile: Dockerfile
+    ports:
+      - "8005:5000"
+    restart: unless-stopped
+
+  # ── 6. RAG Chatbot ─────────────────────────────
+  rag-chatbot:
+    build:
+      context: ../rag-chatbot
+      dockerfile: Dockerfile
+    ports:
+      - "8006:5000"
+    restart: unless-stopped
+
+  # ── 7. Prompt Manager ──────────────────────────
+  prompt-manager:
+    build:
+      context: ../prompt-manager
+      dockerfile: Dockerfile
+    ports:
+      - "8007:5000"
+    restart: unless-stopped
+
+  # ── 8. NL2SQL Banking ──────────────────────────
+  nl2sql-banking:
+    build:
+      context: ../nl2sql-banking
+      dockerfile: Dockerfile
+    ports:
+      - "8008:5000"
+    restart: unless-stopped
+
+  # ── 9. Language Coach ──────────────────────────
+  language-coach:
+    build:
+      context: ../language-coach
+      dockerfile: Dockerfile
+    ports:
+      - "8009:5000"
+    restart: unless-stopped
+
+  # ── 10. Sales Agent ────────────────────────────
+  sales-agent:
+    build:
+      context: ../sales-agent
+      dockerfile: Dockerfile
+    ports:
+      - "8010:5000"
+    restart: unless-stopped
+
+  # ── 11. Document Intelligence ──────────────────
+  doc-intelligence:
+    build:
+      context: ../doc-intelligence
+      dockerfile: Dockerfile
+    ports:
+      - "8011:5000"
+    restart: unless-stopped
+
+  # ── 12. Project Kickstarter (React + Flask) ────
+  project-kickstarter:
+    build:
+      context: ../project-kickstarter
+      dockerfile: Dockerfile
+    ports:
+      - "8012:5000"
+    restart: unless-stopped
